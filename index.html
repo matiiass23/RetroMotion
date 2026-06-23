@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RetroMotion - Coleccionables 90s &amp; 2000s</title>
+    <style>
+        :root {
+            --neon-cyan: #00f0ff;
+            --neon-magenta: #ff00ff;
+            --neon-violet: #9d00ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #0a0a0a;
+            color: #ddd;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Neon effects */
+        .neon-text {
+            text-shadow: 
+                0 0 5px var(--neon-cyan),
+                0 0 10px var(--neon-cyan),
+                0 0 20px var(--neon-magenta),
+                0 0 40px var(--neon-magenta);
+        }
+        
+        .neon-button {
+            background: transparent;
+            color: var(--neon-cyan);
+            border: 2px solid var(--neon-cyan);
+            padding: 12px 24px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+        
+        .neon-button:hover {
+            background: var(--neon-cyan);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-cyan),
+                        0 0 40px var(--neon-cyan);
+            transform: scale(1.05);
+        }
+        
+        header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--neon-magenta);
+        }
+        
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--neon-magenta);
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px var(--neon-magenta);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+        }
+        
+        .search-bar {
+            padding: 8px 16px;
+            background: #1a1a1a;
+            border: 2px solid var(--neon-violet);
+            color: white;
+            width: 280px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), 
+                        url('https://picsum.photos/id/1015/1920/1080') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            color: var(--neon-cyan);
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            color: #ccc;
+        }
+        
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 1rem;
+        }
+        
+        h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--neon-magenta);
+            text-shadow: 0 0 15px var(--neon-magenta);
+        }
+        
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            background: #111;
+            padding: 1.5rem;
+            border: 2px solid var(--neon-violet);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: #1a1a1a;
+            border: 3px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.4s;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+        }
+        
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--neon-magenta);
+        }
+        
+        .product-info {
+            padding: 1.2rem;
+        }
+        
+        .product-info h3 {
+            color: var(--neon-cyan);
+            margin-bottom: 0.5rem;
+        }
+        
+        .category {
+            display: inline-block;
+            background: #222;
+            color: var(--neon-magenta);
+            padding: 3px 10px;
+            font-size: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            color: #0f0;
+            font-weight: bold;
+            margin: 0.8rem 0;
+        }
+        
+        .cart-btn {
+            width: 100%;
+            padding: 10px;
+            background: var(--neon-magenta);
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: #111;
+            max-width: 800px;
+            width: 90%;
+            border: 4px solid var(--neon-cyan);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            padding: 1rem;
+            background: #1a1a1a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid var(--neon-magenta);
+        }
+        
+        .cart {
+            position: fixed;
+            top: 80px;
+            right: -400px;
+            width: 380px;
+            height: calc(100vh - 80px);
+            background: #111;
+            border-left: 4px solid var(--neon-magenta);
+            transition: right 0.4s ease;
+            z-index: 900;
+            overflow-y: auto;
+        }
+        
+        .cart.open {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 1.5rem;
+            background: #1a1a1a;
+            border-bottom: 3px solid var(--neon-cyan);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .cart-item {
+            padding: 1rem;
+            border-bottom: 1px solid #333;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+        }
+        
+        footer {
+            background: #050505;
+            padding: 3rem 1rem;
+            text-align: center;
+            border-top: 3px solid var(--neon-violet);
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 2rem 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1a1a1a;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #444;
+        }
+        
+        th {
+            background: #222;
+            color: var(--neon-cyan);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <nav>
+            <div class="logo neon-text">RETROMOTION</div>
+            <ul class="nav-links">
+                <li><a href="#catalogo">Catálogo</a></li>
+                <li><a href="#registro">Registro</a></li>
+                <li><a href="#acerca">Acerca de</a></li>
+                <li><a href="#" onclick="toggleCart()">🛒 Carrito (<span id="cart-count">0</span>)</a></li>
+            </ul>
+            <input type="text" id="search-input" class="search-bar" placeholder="Buscar productos..." onkeyup="filterProducts()">
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="neon-text">RETROMOTION</h1>
+            <p>Compra, vende e intercambia artículos retro y coleccionables de los 80s, 90s y 2000s</p>
+            <button class="neon-button" onclick="document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' })">
+                Explorar Catálogo
+            </button>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="section">
+        <h2 class="neon-text">CATÁLOGO RETRO</h2>
+        
+        <div class="filters">
+            <select id="category-filter" onchange="filterProducts()">
+                <option value="">Todas las categorías</option>
+                <option value="Consolas retro">Consolas retro</option>
+                <option value="Videojuegos">Videojuegos</option>
+                <option value="Computadoras vintage">Computadoras vintage</option>
+                <option value="Audio retro">Audio retro</option>
+                <option value="Vinilos">Vinilos</option>
+                <option value="Posters">Posters</option>
+                <option value="Revistas">Revistas</option>
+            </select>
+            <button class="neon-button" onclick="clearFilters()">Limpiar Filtros</button>
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+    </section>
+
+    <!-- DISEÑO DEL REGISTRO -->
+    <section id="registro" class="section" style="background: #111;">
+        <h2 class="neon-text">DISEÑO DEL REGISTRO</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Tipo</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>idProducto</strong></td>
+                        <td>entero</td>
+                        <td><strong>CLAVE PRIMARIA</strong> - Identificador único</td>
+                    </tr>
+                    <tr>
+                        <td>nombreProducto</td>
+                        <td>cadena</td>
+                        <td>Nombre del artículo retro</td>
+                    </tr>
+                    <tr>
+                        <td>categoria</td>
+                        <td>cadena</td>
+                        <td>Categoría del producto</td>
+                    </tr>
+                    <tr>
+                        <td>marca</td>
+                        <td>cadena</td>
+                        <td>Marca o fabricante</td>
+                    </tr>
+                    <tr>
+                        <td>anioFabricacion</td>
+                        <td>entero</td>
+                        <td>Año de fabricación</td>
+                    </tr>
+                    <tr>
+                        <td>estadoConservacion</td>
+                        <td>cadena</td>
+                        <td>Estado (Excelente, Bueno, Regular)</td>
+                    </tr>
+                    <tr>
+                        <td>precio</td>
+                        <td>real</td>
+                        <td>Precio en USD</td>
+                    </tr>
+                    <tr>
+                        <td>stock</td>
+                        <td>entero</td>
+                        <td>Cantidad disponible</td>
+                    </tr>
+                    <tr>
+                        <td>vendedor</td>
+                        <td>cadena</td>
+                        <td>Nombre del vendedor</td>
+                    </tr>
+                    <tr>
+                        <td>fechaPublicacion</td>
+                        <td>fecha</td>
+                        <td>Fecha en que se publicó</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="text-align: center; max-width: 800px; margin: 2rem auto; font-style: italic;">
+            "El campo <strong>idProducto</strong> fue seleccionado como clave porque identifica de manera única cada producto dentro de RetroMotion, evitando duplicados y permitiendo organizar correctamente la información."
+        </p>
+    </section>
+
+    <!-- ACERCA DEL PROYECTO -->
+    <section id="acerca" class="section">
+        <h2 class="neon-text">ACERCA DE NOSOTROS</h2>
+        <div style="max-width: 800px; margin: 0 auto; background: #1a1a1a; padding: 2rem; border: 3px solid var(--neon-violet);">
+            <p>RETROMOTION es una tienda en Línea dedicada a la venta de productos retro, nueva en la competencia.</p>
+            <p>Abarcamos una amplia gama de artículos que evocan los momentos más memorables de la década de 1990 y principios de los 2000.</p>
+            <p>Que estas esperando? Compra ahora, antes de que se agoten.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 RetroMotion - Ecommerce Retro</p>
+        <p>Desarrollado con mucho amor para los profesores de Algoritmos y Estructuras de Datos</p>
+        <div style="margin-top: 1rem;">
+            <a href="#" style="color: var(--neon-cyan); margin: 0 15px;">Instagram</a>
+            <a href="#" style="color: var(--neon-cyan); margin: 0 15px;">Twitter</a>
+            <a href="#" style="color: var(--neon-cyan); margin: 0 15px;">TikTok</a>
+        </div>
+    </footer>
+
+    <!-- MODAL DE DETALLE -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title" style="color: var(--neon-cyan);"></h3>
+                <button onclick="closeModal()" style="background: none; border: none; color: var(--neon-magenta); font-size: 2rem; cursor: pointer;">×</button>
+            </div>
+            <div style="display: flex; padding: 2rem; gap: 2rem; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <img id="modal-image" style="width: 100%; border: 3px solid var(--neon-magenta);" alt="">
+                </div>
+                <div style="flex: 1; min-width: 300px;">
+                    <p><strong>Categoría:</strong> <span id="modal-category"></span></p>
+                    <p><strong>Marca:</strong> <span id="modal-brand"></span></p>
+                    <p><strong>Año:</strong> <span id="modal-year"></span></p>
+                    <p><strong>Estado:</strong> <span id="modal-condition"></span></p>
+                    <p><strong>Vendedor:</strong> <span id="modal-seller"></span></p>
+                    <p id="modal-description" style="margin-top: 1.5rem; line-height: 1.7;"></p>
+                    <div style="margin-top: 2rem;">
+                        <div class="price" id="modal-price"></div>
+                        <button class="neon-button" onclick="addCurrentToCart()" style="width: 100%; margin-top: 1rem;">Agregar al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CARRITO -->
+    <div id="cart-sidebar" class="cart">
+        <div class="cart-header">
+            <h3>🛒 Tu Carrito</h3>
+            <button onclick="toggleCart()" style="background: none; border: none; color: var(--neon-magenta); font-size: 1.8rem;">×</button>
+        </div>
+        <div id="cart-items" style="padding: 1rem;"></div>
+        <div style="padding: 1.5rem; border-top: 3px solid var(--neon-cyan);">
+            <div style="display: flex; justify-content: space-between; font-size: 1.4rem; margin-bottom: 1rem;">
+                <span>Total:</span>
+                <span id="cart-total" style="color: #0f0;">$0.00</span>
+            </div>
+            <button onclick="checkout()" class="neon-button" style="width: 100%;">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <script>
+        // ====================== DATOS DE PRODUCTOS ======================
+        let products = [
+            {
+                id: 1,
+                nombre: "Nintendo NES",
+                categoria: "Consolas retro",
+                marca: "Nintendo",
+                anio: 1985,
+                estado: "Excelente",
+                precio: 149.99,
+                stock: 3,
+                vendedor: "PixelVault",
+                fecha: "2025-11-10",
+                imagen: "https://i.ebayimg.com/images/g/QN4AAOSwWp9jV7ox/s-l640.jpg",
+                descripcion: "Consola clásica Nintendo Entertainment System en perfecto estado. Incluye 2 controles y 1 juego."
+            },
+            {
+                id: 2,
+                nombre: "Sega Mega Drive",
+                categoria: "Consolas retro",
+                marca: "Sega",
+                anio: 1988,
+                estado: "Bueno",
+                precio: 89.99,
+                stock: 5,
+                vendedor: "RetroArcade",
+                fecha: "2025-12-01",
+                imagen: "https://i.blogs.es/92c2ee/190919-sega-megadrive-mini-review/1366_2000.jpeg",
+                descripcion: "Sega Genesis/Mega Drive original. Listo para Sonic y demás clásicos."
+            },
+            {
+                id: 3,
+                nombre: "Commodore 64",
+                categoria: "Computadoras vintage",
+                marca: "Commodore",
+                anio: 1982,
+                estado: "Excelente",
+                precio: 229.99,
+                stock: 2,
+                vendedor: "ByteMuseum",
+                fecha: "2025-10-15",
+                imagen: "https://belengache.net/caramelosdevioletas/wp-content/uploads/cmmd.jpg",
+                descripcion: "El legendario Commodore 64 con teclado y cables originales."
+            },
+            {
+                id: 4,
+                nombre: "Sony Walkman WM-FX101",
+                categoria: "Audio retro",
+                marca: "Sony",
+                anio: 1995,
+                estado: "Bueno",
+                precio: 64.99,
+                stock: 8,
+                vendedor: "CassetteKing",
+                fecha: "2025-12-05",
+                imagen: "https://d22fxaf9t8d39k.cloudfront.net/91b86888c423e3c3c621f69c0334a3fd68f243e88712aa166d33b305d1cbd77d378833.jpg",
+                descripcion: "Reproductor de casetes portátil con radio FM. Una reliquia de los 90s."
+            },
+            {
+                id: 5,
+                nombre: "The Dark Side of the Moon",
+                categoria: "Vinilos",
+                marca: "Pink Floyd",
+                anio: 1973,
+                estado: "Excelente",
+                precio: 45.99,
+                stock: 12,
+                vendedor: "VinylVault",
+                fecha: "2025-11-20",
+                imagen: "https://upload.wikimedia.org/wikipedia/en/3/3b/Dark_Side_of_the_Moon.png",
+                descripcion: "Edición original en vinilo y High Definition. Portada en excelente estado."
+            },
+            {
+                id: 6,
+                nombre: "Poster Pulp Fiction",
+                categoria: "Posters",
+                marca: "Miramax",
+                anio: 1994,
+                estado: "Nuevo",
+                precio: 24.99,
+                stock: 15,
+                vendedor: "CinemaRetro",
+                fecha: "2025-12-10",
+                imagen: "https://postercity.com.ar/wp-content/uploads/2017/07/Pulpfiction.jpg",
+                descripcion: "Póster icónico de la película Pulp Fiction de Quentin Tarantino."
+            },
+            {
+                id: 7,
+                nombre: "Revista BYTE - 1984",
+                categoria: "Revistas",
+                marca: "BYTE Magazine",
+                anio: 1984,
+                estado: "Regular",
+                precio: 18.50,
+                stock: 4,
+                vendedor: "OldTechPress",
+                fecha: "2025-09-30",
+                imagen: "https://i0.wp.com/obm.corcoles.net/wp-content/uploads/2024/10/image-24.png?ssl=1",
+                descripcion: "Edición histórica de la revista BYTE del mes de Octubre. Revista dedicada a fanaticos de las computadoras personales."
+            },
+            {
+                id: 8,
+                nombre: "Super Mario Bros (NES)",
+                categoria: "Videojuegos",
+                marca: "Nintendo",
+                anio: 1985,
+                estado: "Bueno",
+                precio: 55.00,
+                stock: 7,
+                vendedor: "PixelVault",
+                fecha: "2025-11-25",
+                imagen: "https://i.3djuegos.com/juegos/5327/super_mario_bros/fotos/ficha/super_mario_bros-1698422.jpg",
+                descripcion: "Cartucho original de Super Mario Bros para NES (version Europea)."
+            },
+            {
+                id: 9,
+                nombre: "Apple IIe",
+                categoria: "Computadoras vintage",
+                marca: "Apple",
+                anio: 1983,
+                estado: "Excelente",
+                precio: 399.99,
+                stock: 1,
+                vendedor: "SiliconValleyRetro",
+                fecha: "2025-10-20",
+                imagen: "https://www.oldcomputr.com/wp-content/uploads/2015/12/apple_iie.jpg",
+                descripcion: "Apple IIe con monitor, mouse y disquetera. Pieza de museo de Apple."
+            },
+            {
+                id: 10,
+                nombre: "Poster Karate Kid",
+                categoria: "Posters",
+                marca: "Columbia Pictures",
+                anio: 1984,
+                estado: "Nuevo",
+                precio: 22.99,
+                stock: 20,
+                vendedor: "CinemaRetro",
+                fecha: "2025-12-12",
+                imagen: "https://cdn.europosters.eu/image/750/108310.jpg",
+                descripcion: "Póster clásico de Karate Kid edición especial."
+            },
+            {
+                id: 11,
+                nombre: "Sega Game Gear",
+                categoria: "Consolas retro",
+                marca: "Sega",
+                anio: 1990,
+                estado: "Bueno",
+                precio: 79.99,
+                stock: 6,
+                vendedor: "RetroArcade",
+                fecha: "2025-11-18",
+                imagen: "https://www.svg.com/img/gallery/the-strangest-special-edition-sega-game-gear-ever-made/the-coca-cola-branded-game-gear-is-a-japan-exclusive-version-of-the-retro-handheld-1607096517.jpg",
+                descripcion: "Consola portátil Sega Game Gear (Coca-Cola edition)."
+            },
+            {
+                id: 12,
+                nombre: "Thriller - Michael Jackson",
+                categoria: "Vinilos",
+                marca: "Epic Records",
+                anio: 1982,
+                estado: "Excelente",
+                precio: 38.50,
+                stock: 9,
+                vendedor: "VinylVault",
+                fecha: "2025-12-08",
+                imagen: "https://i.ebayimg.com/images/g/J-EAAOSwG65oORmW/s-l1200.jpg",
+                descripcion: "Vinilo clásico de Michael Jackson. Edición limitada y con firma de Michael Jackson."
+            }
+        ];
+
+        let cart = [];
+        let currentProduct = null;
+
+        // Renderizar productos
+        function renderProducts(filteredProducts) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${product.imagen}" alt="${product.nombre}" onclick="showProductDetail(${product.id})">
+                    <div class="product-info">
+                        <span class="category">${product.categoria}</span>
+                        <h3>${product.nombre}</h3>
+                        <p style="font-size:0.9rem; color:#aaa;">${product.marca} • ${product.anio}</p>
+                        <div class="price">$${product.precio.toFixed(2)}</div>
+                        <button class="cart-btn" onclick="addToCart(${product.id}); event.stopImmediatePropagation();">Agregar al carrito</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filtros
+        function filterProducts() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase().trim();
+            const categoryFilter = document.getElementById('category-filter').value;
+            
+            const filtered = products.filter(product => {
+                const matchSearch = !searchTerm || 
+                    product.nombre.toLowerCase().includes(searchTerm) ||
+                    product.marca.toLowerCase().includes(searchTerm);
+                
+                const matchCategory = !categoryFilter || product.categoria === categoryFilter;
+                
+                return matchSearch && matchCategory;
+            });
+            
+            renderProducts(filtered);
+        }
+
+        function clearFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('category-filter').value = '';
+            renderProducts(products);
+        }
+
+        // Mostrar detalle
+        function showProductDetail(id) {
+            currentProduct = products.find(p => p.id === id);
+            if (!currentProduct) return;
+            
+            document.getElementById('modal-title').textContent = currentProduct.nombre;
+            document.getElementById('modal-image').src = currentProduct.imagen;
+            document.getElementById('modal-category').textContent = currentProduct.categoria;
+            document.getElementById('modal-brand').textContent = currentProduct.marca;
+            document.getElementById('modal-year').textContent = currentProduct.anio;
+            document.getElementById('modal-condition').textContent = currentProduct.estado;
+            document.getElementById('modal-seller').textContent = currentProduct.vendedor;
+            document.getElementById('modal-description').textContent = currentProduct.descripcion;
+            document.getElementById('modal-price').textContent = `$${currentProduct.precio.toFixed(2)}`;
+            
+            document.getElementById('product-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').style.display = 'none';
+        }
+
+        // Carrito
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (!product || product.stock <= 0) {
+                alert("Producto sin stock disponible");
+                return;
+            }
+            
+            const existing = cart.find(item => item.id === id);
+            
+            if (existing) {
+                existing.quantity = (existing.quantity || 1) + 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            
+            updateCartUI();
+            
+            // Feedback visual
+            const notif = document.createElement('div');
+            notif.style.position = 'fixed';
+            notif.style.bottom = '20px';
+            notif.style.left = '50%';
+            notif.style.transform = 'translateX(-50%)';
+            notif.style.background = 'var(--neon-magenta)';
+            notif.style.color = 'white';
+            notif.style.padding = '15px 30px';
+            notif.style.borderRadius = '8px';
+            notif.style.zIndex = '2000';
+            notif.textContent = `${product.nombre} agregado al carrito`;
+            document.body.appendChild(notif);
+            
+            setTimeout(() => notif.remove(), 1800);
+        }
+
+        function addCurrentToCart() {
+            if (currentProduct) {
+                addToCart(currentProduct.id);
+                closeModal();
+            }
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsContainer = document.getElementById('cart-items');
+            
+            let totalItems = 0;
+            let totalPrice = 0;
+            
+            cart.forEach(item => {
+                totalItems += item.quantity || 1;
+                totalPrice += item.precio * (item.quantity || 1);
+            });
+            
+            countEl.textContent = totalItems;
+            
+            // Render items
+            itemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = '<p style="text-align:center; padding: 2rem; color:#666;">El carrito está vacío</p>';
+                document.getElementById('cart-total').textContent = '$0.00';
+                return;
+            }
+            
+            cart.forEach((item, index) => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'cart-item';
+                itemEl.innerHTML = `
+                    <img src="${item.imagen}" alt="${item.nombre}">
+                    <div style="flex:1">
+                        <h4 style="margin-bottom:4px;">${item.nombre}</h4>
+                        <p style="font-size:0.9rem;">$${item.precio.toFixed(2)} × ${item.quantity || 1}</p>
+                        <button onclick="removeFromCart(${item.id})" style="margin-top:8px; background:#ff0066; color:white; border:none; padding:4px 10px; font-size:0.8rem;">Eliminar</button>
+                    </div>
+                `;
+                itemsContainer.appendChild(itemEl);
+            });
+            
+            document.getElementById('cart-total').textContent = `$${totalPrice.toFixed(2)}`;
+        }
+
+        function toggleCart() {
+            const cartEl = document.getElementById('cart-sidebar');
+            cartEl.classList.toggle('open');
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            alert("¡Compra simulada exitosamente! Gracias por comprar en RetroMotion 🎮");
+            cart = [];
+            updateCartUI();
+            toggleCart();
+        }
+
+        // Inicialización
+        function init() {
+            renderProducts(products);
+            
+            // Cerrar modal con ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    const modal = document.getElementById('product-modal');
+                    if (modal.style.display === 'flex') closeModal();
+                }
+            });
+            
+            // Click fuera del modal
+            const modal = document.getElementById('product-modal');
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) closeModal();
+            });
+            
+            console.log('%cRetroMotion cargada correctamente 🎮', 'color:#00f0ff; font-size:16px; font-family:monospace');
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
